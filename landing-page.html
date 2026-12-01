@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VortexWear 3D — Custom Apparel, Dibuat Sesuai Desainmu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+           DESIGN DECISIONS (R-31)
+           - Palette from DESIGN.md: deep navy, warm crimson, off-white
+           - DM Sans: geometric, warm, readable — matches maker brand
+           - No glassmorphism, no glow, no gradient backgrounds
+           - Spacing scale: 8px base, multiples of 8
+           - Border radius: 6px cards, 4px buttons — deliberate, not pill
+           ============================================================ */
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1A1A2E;
+            --accent: #E94560;
+            --accent-hover: #D13A54;
+            --surface: #F5F0EB;
+            --text: #2D2D2D;
+            --text-light: #F5F0EB;
+            --muted: #6B6B6B;
+            --border: #D6CFC7;
+            --radius-sm: 4px;
+            --radius-md: 6px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+            color: var(--text);
+            background: var(--surface);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* R-39: cursor pointer on all interactive elements */
+        a[href], button, summary, select, label[for],
+        input[type="checkbox"], input[type="radio"] {
+            cursor: pointer;
+        }
+        button:disabled, a[aria-disabled="true"] {
+            cursor: not-allowed;
+        }
+
+        /* R-32: visible focus indicator */
+        :focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* R-39: prefers-reduced-motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* =========================
+           NAVBAR
+           Reason: dark bar separates navigation from content,
+           establishes brand presence immediately
+           ========================= */
+        .navbar {
+            background: var(--primary);
+            padding: 0 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar__inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        .navbar__brand {
+            color: var(--text-light);
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+        .navbar__brand span {
+            color: var(--accent);
+        }
+        .navbar__links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .navbar__links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            opacity: 0.85;
+            transition: opacity 0.15s ease;
+        }
+        .navbar__links a:hover,
+        .navbar__links a:focus-visible {
+            opacity: 1;
+        }
+
+        /* Mobile nav toggle */
+        .navbar__toggle {
+            display: none;
+            background: none;
+            border: none;
+            padding: 8px;
+            color: var(--text-light);
+        }
+        .navbar__toggle svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar__toggle { display: block; }
+            .navbar__links {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--primary);
+                flex-direction: column;
+                padding: 16px 24px 24px;
+                gap: 16px;
+            }
+            .navbar__links.open { display: flex; }
+        }
+
+        /* =========================
+           HERO
+           Reason: introduces the product proposition in one glance.
+           Left text + right visual placeholder. No gradient bg,
+           no glow, no decorative grid.
+           ========================= */
+        .hero {
+            background: var(--primary);
+            padding: 80px 24px 88px;
+        }
+        .hero__inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+        .hero__text h1 {
+            color: var(--text-light);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 20px;
+        }
+        .hero__text h1 em {
+            color: var(--accent);
+            font-style: normal;
+        }
+        .hero__text p {
+            color: rgba(245, 240, 235, 0.75);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 32px;
+            max-width: 480px;
+        }
+        .hero__cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 14px 28px;
+            border: none;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            transition: background 0.15s ease;
+        }
+        .hero__cta:hover { background: var(--accent-hover); }
+        .hero__cta:active { transform: scale(0.98); }
+
+        /* R-23: placeholder for product visual, not a fake screenshot */
+        .hero__visual {
+            background: rgba(245, 240, 235, 0.08);
+            border: 2px dashed rgba(245, 240, 235, 0.2);
+            border-radius: var(--radius-md);
+            aspect-ratio: 4 / 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(245, 240, 235, 0.4);
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 56px 24px 64px; }
+            .hero__inner {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .hero__visual { max-width: 400px; }
+        }
+
+        /* =========================
+           SECTION: HOW IT WORKS
+           Reason: explains the actual 4-step custom order flow
+           from the backend (pick product, choose material,
+           upload design, track order). Not a generic "3 steps"
+           template — it matches the real OrderController flow.
+           ========================= */
+        .process {
+            padding: 80px 24px;
+        }
+        .process__inner {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+        .section-heading {
+            margin-bottom: 48px;
+        }
+        .section-heading h2 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+        .section-heading p {
+            color: var(--muted);
+            font-size: 1rem;
+            max-width: 520px;
+        }
+        .process__steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            counter-reset: step;
+        }
+        .process__step {
+            counter-increment: step;
+            padding: 28px 24px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+        }
+        .process__step::before {
+            content: counter(step);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 0.85rem;
+            border-radius: 50%;
+            margin-bottom: 16px;
+        }
+        .process__step h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .process__step p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 900px) {
+            .process__steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 520px) {
+            .process__steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =========================
+           SECTION: KATEGORI PRODUK
+           Reason: shows the actual product categories from
+           the Category model. Variation in card sizing
+           reflects content hierarchy (R-14).
+           ========================= */
+        .categories {
+            padding: 64px 24px 80px;
+            background: #fff;
+        }
+        .categories__inner {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+        .categories__grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 1fr;
+            gap: 20px;
+        }
+        .category-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: border-color 0.15s ease;
+        }
+        .category-card:hover {
+            border-color: var(--accent);
+        }
+        /* R-23: image placeholder, not skeleton or fake screenshot */
+        .category-card__img {
+            background: var(--surface);
+            aspect-ratio: 16 / 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+        .category-card__body {
+            padding: 20px;
+        }
+        .category-card__body h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .category-card__body p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .categories__grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* =========================
+           SECTION: PILIHAN MATERIAL
+           Reason: material choice is a core order feature
+           (Material model with additional_price). Showing it
+           on the landing page sets the expectation before sign-up.
+           Table layout because this is specification data.
+           ========================= */
+        .materials {
+            padding: 80px 24px;
+        }
+        .materials__inner {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+        .materials__table-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .materials__table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+        .materials__table th {
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+            padding: 12px 16px;
+            border-bottom: 2px solid var(--primary);
+        }
+        .materials__table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+        .materials__table tr:last-child td {
+            border-bottom: none;
+        }
+        .materials__table tbody tr:hover {
+            background: rgba(26, 26, 46, 0.03);
+        }
+        .price-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--text-light);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+        }
+
+        /* =========================
+           SECTION: TRACKING PRODUKSI
+           Reason: the Order model has status enum
+           (Pending, Cutting, Sewing, Shipped).
+           Showing the production pipeline on the landing page
+           explains the real workflow, not a marketing abstraction.
+           ========================= */
+        .tracking {
+            padding: 64px 24px 80px;
+            background: var(--primary);
+            color: var(--text-light);
+        }
+        .tracking__inner {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+        .tracking .section-heading h2 {
+            color: var(--text-light);
+        }
+        .tracking .section-heading p {
+            color: rgba(245, 240, 235, 0.6);
+        }
+        .tracking__pipeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2px;
+        }
+        .tracking__stage {
+            padding: 32px 24px;
+            background: rgba(245, 240, 235, 0.06);
+            text-align: center;
+        }
+        .tracking__stage:first-child {
+            border-radius: var(--radius-md) 0 0 var(--radius-md);
+        }
+        .tracking__stage:last-child {
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+        .tracking__stage-num {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        .tracking__stage h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .tracking__stage p {
+            font-size: 0.8rem;
+            color: rgba(245, 240, 235, 0.5);
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .tracking__pipeline {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .tracking__stage,
+            .tracking__stage:first-child,
+            .tracking__stage:last-child {
+                border-radius: var(--radius-md);
+            }
+        }
+
+        /* =========================
+           CTA SECTION
+           Reason: single focused call to action at the end.
+           Leads to the registration / catalog page (real route).
+           ========================= */
+        .cta-section {
+            padding: 80px 24px;
+            text-align: center;
+        }
+        .cta-section__inner {
+            max-width: 560px;
+            margin: 0 auto;
+        }
+        .cta-section h2 {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+        .cta-section p {
+            color: var(--muted);
+            font-size: 1rem;
+            margin-bottom: 32px;
+        }
+        .cta-section .hero__cta {
+            display: inline-flex;
+        }
+
+        /* =========================
+           FOOTER
+           Reason: minimal footer with only real links.
+           Two columns, not the generic 4-column template (R-05).
+           ========================= */
+        footer {
+            background: var(--primary);
+            color: rgba(245, 240, 235, 0.5);
+            padding: 40px 24px;
+        }
+        .footer__inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .footer__brand {
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .footer__brand span {
+            color: var(--accent);
+        }
+        .footer__copy {
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 520px) {
+            .footer__inner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar" role="banner">
+        <nav class="navbar__inner" aria-label="Navigasi utama">
+            <a href="#" class="navbar__brand">Vortex<span>Wear</span> 3D</a>
+
+            <button class="navbar__toggle"
+                    aria-label="Buka menu navigasi"
+                    aria-expanded="false"
+                    aria-controls="nav-links"
+                    onclick="toggleMenu()">
+                <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+
+            <ul class="navbar__links" id="nav-links" role="list">
+                <li><a href="#proses">Cara Pesan</a></li>
+                <li><a href="#kategori">Katalog</a></li>
+                <li><a href="#material">Material</a></li>
+                <li><a href="#tracking">Tracking</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero" aria-labelledby="hero-heading">
+            <div class="hero__inner">
+                <div class="hero__text">
+                    <h1 id="hero-heading">
+                        Pakaian Custom,<br>
+                        <em>Dibuat Sesuai Desainmu</em>
+                    </h1>
+                    <p>
+                        Pilih produk, tentukan material, unggah desainmu sendiri.
+                        Kami produksi dan kirim langsung ke alamatmu.
+                    </p>
+                    <a href="#kategori" class="hero__cta">
+                        Lihat Katalog Produk
+                    </a>
+                </div>
+                <div class="hero__visual" role="img" aria-label="Placeholder untuk foto produk 3D mockup">
+                    [FOTO PRODUK 3D MOCKUP]<br>
+                    <small>Upload gambar produk asli di sini</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- CARA PESAN — 4 steps matching the real order flow -->
+        <section class="process" id="proses" aria-labelledby="process-heading">
+            <div class="process__inner">
+                <div class="section-heading">
+                    <h2 id="process-heading">Cara Pesan</h2>
+                    <p>Empat langkah dari desain di kepalamu sampai pakaian di tanganmu.</p>
+                </div>
+                <div class="process__steps">
+                    <div class="process__step">
+                        <h3>Pilih Produk</h3>
+                        <p>Jelajahi katalog produk kami. T-shirt, hoodie, jaket, atau lainnya sesuai kebutuhan.</p>
+                    </div>
+                    <div class="process__step">
+                        <h3>Tentukan Material</h3>
+                        <p>Cotton combed, fleece, polyester? Setiap material punya karakteristik dan harga yang berbeda.</p>
+                    </div>
+                    <div class="process__step">
+                        <h3>Unggah Desain</h3>
+                        <p>Upload file desain (JPEG, PNG, WEBP) beserta catatan khusus untuk tim produksi kami.</p>
+                    </div>
+                    <div class="process__step">
+                        <h3>Pantau Produksi</h3>
+                        <p>Ikuti status pesananmu secara real-time: dari cutting, sewing, sampai pengiriman.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KATEGORI PRODUK -->
+        <section class="categories" id="kategori" aria-labelledby="categories-heading">
+            <div class="categories__inner">
+                <div class="section-heading">
+                    <h2 id="categories-heading">Katalog Produk</h2>
+                    <p>Pilih base product untuk mulai custom desainmu.</p>
+                </div>
+                <div class="categories__grid">
+                    <div class="category-card">
+                        <div class="category-card__img">[FOTO T-SHIRT]</div>
+                        <div class="category-card__body">
+                            <h3>T-Shirt</h3>
+                            <p>Kaos custom dengan berbagai pilihan material dan ukuran S sampai XXL.</p>
+                        </div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-card__img">[FOTO HOODIE]</div>
+                        <div class="category-card__body">
+                            <h3>Hoodie</h3>
+                            <p>Hoodie tebal dengan sablon atau bordir sesuai desainmu.</p>
+                        </div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-card__img">[FOTO JAKET]</div>
+                        <div class="category-card__body">
+                            <h3>Jaket</h3>
+                            <p>Jaket custom untuk tim, komunitas, atau koleksi pribadimu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MATERIAL -->
+        <section class="materials" id="material" aria-labelledby="materials-heading">
+            <div class="materials__inner">
+                <div class="section-heading">
+                    <h2 id="materials-heading">Pilihan Material</h2>
+                    <p>Setiap material punya harga tambahan di atas harga dasar produk.</p>
+                </div>
+                <div class="materials__table-wrap">
+                    <table class="materials__table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Material</th>
+                                <th scope="col">Karakteristik</th>
+                                <th scope="col">Harga Tambahan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Cotton Combed 30s</strong></td>
+                                <td>Lembut, adem, cocok untuk daily wear</td>
+                                <td><span class="price-badge">+ Rp 0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cotton Combed 24s</strong></td>
+                                <td>Lebih tebal, tahan lama, cocok untuk sablon</td>
+                                <td><span class="price-badge">+ Rp 15.000</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fleece</strong></td>
+                                <td>Hangat, bulu halus di dalam, ideal untuk hoodie</td>
+                                <td><span class="price-badge">+ Rp 25.000</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Polyester Dry-fit</strong></td>
+                                <td>Cepat kering, ringan, untuk aktivitas olahraga</td>
+                                <td><span class="price-badge">+ Rp 20.000</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRACKING PRODUKSI -->
+        <section class="tracking" id="tracking" aria-labelledby="tracking-heading">
+            <div class="tracking__inner">
+                <div class="section-heading">
+                    <h2 id="tracking-heading">Tracking Produksi Real-time</h2>
+                    <p>Setelah pesan, pantau setiap tahap produksi pakaian custom-mu.</p>
+                </div>
+                <div class="tracking__pipeline" role="list" aria-label="Tahapan produksi">
+                    <div class="tracking__stage" role="listitem">
+                        <div class="tracking__stage-num">01</div>
+                        <h3>Pending</h3>
+                        <p>Pesanan masuk dan menunggu konfirmasi tim produksi</p>
+                    </div>
+                    <div class="tracking__stage" role="listitem">
+                        <div class="tracking__stage-num">02</div>
+                        <h3>Cutting</h3>
+                        <p>Kain dipotong sesuai pola dan ukuran pesanan</p>
+                    </div>
+                    <div class="tracking__stage" role="listitem">
+                        <div class="tracking__stage-num">03</div>
+                        <h3>Sewing</h3>
+                        <p>Jahit dan finishing dengan desain yang sudah diunggah</p>
+                    </div>
+                    <div class="tracking__stage" role="listitem">
+                        <div class="tracking__stage-num">04</div>
+                        <h3>Shipped</h3>
+                        <p>Pakaian selesai, dikemas, dan dikirim ke alamatmu</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA AKHIR -->
+        <section class="cta-section" aria-labelledby="cta-heading">
+            <div class="cta-section__inner">
+                <h2 id="cta-heading">Siap Buat Desainmu Jadi Nyata?</h2>
+                <p>Daftar akun, pilih produk, dan mulai custom sekarang.</p>
+                <a href="#" class="hero__cta">
+                    Buat Akun Gratis
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER — only 2 columns, not the generic 4-column template (R-05) -->
+    <footer>
+        <div class="footer__inner">
+            <div class="footer__brand">Vortex<span>Wear</span> 3D</div>
+            <p class="footer__copy">&copy; 2026 VortexWear 3D. Tugas UTS Teknologi Internet.</p>
+        </div>
+    </footer>
+
+    <script>
+        // R-26: mobile menu toggle — real behavior, not decorative
+        function toggleMenu() {
+            const links = document.getElementById('nav-links');
+            const btn = document.querySelector('.navbar__toggle');
+            const isOpen = links.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen);
+        }
+
+        // R-32: close menu with Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const links = document.getElementById('nav-links');
+                const btn = document.querySelector('.navbar__toggle');
+                if (links.classList.contains('open')) {
+                    links.classList.remove('open');
+                    btn.setAttribute('aria-expanded', 'false');
+                    btn.focus();
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

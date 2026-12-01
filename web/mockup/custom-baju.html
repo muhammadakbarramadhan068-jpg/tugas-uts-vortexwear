@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VortexWear Custom Baju — Buat Baju Khusus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1A1A2E;
+            --accent: #E94560;
+            --accent-hover: #D13A54;
+            --surface: #F5F0EB;
+            --text-light: #2D2D2D;
+            --muted: #8A8A8A;
+        }
+        body { font-family: 'DM Sans', sans-serif; background: #F5F0EB; color: #2D2D2D; text-align: center; line-height: 1.5; }
+        h1 { font-size: 2.5rem; font-weight: 700; color: var(--primary); margin-bottom: 1rem; }
+        h2 { font-size: 1.5rem; color: var(--primary); margin-top: 2rem; }
+        a { color: var(--accent); }
+        .btn { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 6px; cursor: pointer; background: var(--primary); color: #fff; font-weight: 600; }
+        .btn-accent { border-color: var(--accent); background: var(--accent); color: #fff; }
+        .btn-accent:hover { background: var(--accent-hover); }
+        .container { max-width: 800px; margin: auto; padding: 2rem; background: var(--surface); border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+        nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+        .cat-list { display: flex; flex-direction: column; gap: 1rem; }
+        .prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+        .prod-card { background: var(--surface); border: 1px solid #ddd; border-radius: 6px; padding: 1rem; margin: 1rem 0; }
+        .prod-card h3 { color: var(--primary); margin-top: 0; }
+        #login { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background: linear-gradient(135deg, #1a1a2e, #e94560); position: fixed; inset: 0; z-index: 10; gap: 1rem; }
+        footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>VortexWear Custom Baju</h1>
+        <p>Buat baju sendiri dengan desain digital — material, custom design, dan tracking produksi real-time.</p>
+    </header>
+
+    <nav class="nav">
+        <div><a href="#categories">Kategori</a></div>
+        <div><a href="#products">Produk</a></div>
+        <div><a href="#orders">Pesanan</a></div>
+        <div><a href="#login">Login / Auth</a></div>
+    </nav>
+
+    <section id="categories" class="cat-list">
+        <h2>Kategori</h2>
+        <div class="cat-list">
+            <label><input type="checkbox" value="T-Shirt / Kaos" required> T-Shirt / Kaos</label>
+            <label><input type="checkbox" value="Hoodie & Sweatshirt" required> Hoodie & Sweatshirt</label>
+            <label><input type="checkbox" value="Jersey / Sportswear" required> Jersey / Sportswear</label>
+        </div>
+    </section>
+
+    <section id="products" class="prod-grid">
+        <h2>Produk</h2>
+        <div class="prod-grid">
+            <!-- T-Shirt -->
+            <div class="prod-card">
+                <h3>T-Shirt / Kaos</h3>
+                <p>Kaos potongan reguler maupun oversized untuk sablon custom.</p>
+            </div>
+            <!-- Hoodie -->
+            <div class="prod-card">
+                <h3>Hoodie & Sweatshirt</h3>
+                <p>Jaket hoodie dan crewneck berbahan tebal untuk desain streetwear.</p>
+            </div>
+            <!-- Jersey -->
+            <div class="prod-card">
+                <h3>Jersey / Sportswear</h3>
+                <p>Pakaian olahraga custom dengan bahan dry-fit ringan.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="orders" class="prod-grid" style="margin-top:2rem;">
+        <h2>Pesanan Custom</h2>
+        <form method="POST" action="">
+            <label>Product ID</label>
+            <input name="product_id" required>
+            <label>Material ID</label>
+            <input name="material_id" required>
+            <label>Size</label>
+            <select name="size"><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></select>
+            <label>Quantity</label>
+            <input type="number" name="quantity" required min="1">
+            <label>Custom Design Image</label>
+            <input type="file" name="custom_design_image" accept="image/*">
+            <label>Notes</label>
+            <textarea name="custom_notes"></textarea>
+        </form>
+    </section>
+
+    <footer>© 2026 VortexWear. All rights reserved. | Built with DM Sans & Bootstrap 5.</footer>
+
+    <div id="login">
+        <span>Login / Auth</span>
+        <button class="btn btn-accent" onclick="document.getElementById('login').scrollIntoView()">Masuk</button>
+    </div>
+</div>
+
+<script>
+    // Placeholder: auth handled by Laravel routes (middleware 'auth')
+</script>

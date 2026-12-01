@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VortexWear — Custom Baju</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --ink: #111111;
+            --paper: #FFFFFF;
+            --ash: #F4F4F4;
+            --smoke: #8A8A8A;
+            --line: #E5E5E5;
+        }
+        body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); line-height: 1.5; }
+        a { color: inherit; text-decoration: none; }
+        .btn { display: inline-block; padding: 0.7rem 1.6rem; border-radius: 999px; cursor: pointer; background: var(--ink); color: var(--paper); font-weight: 700; letter-spacing: 0.02em; border: 1px solid var(--ink); }
+        .btn:hover { background: var(--paper); color: var(--ink); }
+        .btn-ghost { background: transparent; color: var(--ink); }
+        .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+        .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+        header { position: sticky; top: 0; background: rgba(255,255,255,0.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); z-index: 20; }
+        .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.08em; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 1.5rem; font-weight: 500; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--smoke); }
+        .hero { padding: 5rem 0 4rem; }
+        .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase; }
+        .hero p { margin-top: 1.2rem; color: var(--smoke); max-width: 46ch; font-size: 1.05rem; }
+        .hero-actions { margin-top: 2rem; display: flex; gap: 0.8rem; flex-wrap: wrap; }
+        .strip { background: var(--ink); color: var(--paper); }
+        .strip .wrap { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; padding: 2.4rem 1.5rem; }
+        .strip h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; opacity: 0.6; margin-bottom: 0.5rem; }
+        .strip p { font-weight: 600; }
+        section.block { padding: 4rem 0; }
+        .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); text-transform: uppercase; letter-spacing: -0.01em; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+        .card { background: var(--paper); padding: 1.6rem; }
+        .card .tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--smoke); }
+        .card h3 { margin: 0.5rem 0 0.4rem; font-size: 1.15rem; }
+        .card p { color: var(--smoke); font-size: 0.92rem; }
+        .order { background: var(--ash); }
+        .order .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+        .order h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); text-transform: uppercase; letter-spacing: -0.01em; }
+        .order p.lead { color: var(--smoke); margin: 0.8rem 0 1.6rem; }
+        form { display: flex; flex-direction: column; gap: 1rem; }
+        .field { display: flex; flex-direction: column; gap: 0.4rem; }
+        .field label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--smoke); font-weight: 600; }
+        .field input, .field select, .field textarea { padding: 0.75rem 0.9rem; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: var(--paper); color: var(--ink); }
+        .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink); }
+        footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--smoke); font-size: 0.85rem; }
+        .login-cta { padding: 4rem 0; text-align: center; }
+        .login-cta h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); text-transform: uppercase; }
+        .login-cta p { color: var(--smoke); margin: 0.8rem 0 1.6rem; }
+        @media (max-width: 720px) { .order .wrap { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="wrap nav">
+        <div class="brand">VortexWear</div>
+        <nav class="nav-links">
+            <a href="#kategori">Kategori</a>
+            <a href="#produk">Produk</a>
+            <a href="#pesan">Pesan</a>
+            <a href="#masuk">Masuk</a>
+        </nav>
+    </div>
+</header>
+
+<div class="hero">
+    <div class="wrap">
+        <h1>Baju custom.<br>Dibuat sesuai desainmu.</h1>
+        <p>Pilih base, tentukan bahan, upload desain sendiri. Produksi real-time, tracking tiap tahap.</p>
+        <div class="hero-actions">
+            <a href="#pesan" class="btn">Mulai Custom</a>
+            <a href="#kategori" class="btn btn-ghost">Lihat Kategori</a>
+        </div>
+    </div>
+</div>
+
+<div class="strip">
+    <div class="wrap">
+        <div><h3>Base</h3><p>T-Shirt · Hoodie · Jersey</p></div>
+        <div><h3>Bahan</h3><p>Combed · Fleece · Dry-Fit</p></div>
+        <div><h3>Tracking</h3><p>Pending → Cutting → Sewing → Shipped</p></div>
+    </div>
+</div>
+
+<section class="block" id="kategori">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>Kategori</h2>
+        </div>
+        <div class="grid">
+            <div class="card"><span class="tag">01</span><h3>T-Shirt / Kaos</h3><p>Kaos potongan reguler maupun oversized untuk sablon custom.</p></div>
+            <div class="card"><span class="tag">02</span><h3>Hoodie & Sweatshirt</h3><p>Jaket hoodie dan crewneck berbahan tebal untuk desain streetwear.</p></div>
+            <div class="card"><span class="tag">03</span><h3>Jersey / Sportswear</h3><p>Pakaian olahraga custom dengan bahan dry-fit ringan.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="block" id="produk" style="background:var(--ash);">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>Produk</h2>
+        </div>
+        <div class="grid">
+            <div class="card"><span class="tag">Produk</span><h3>Kaos Custom</h3><p>Base price + bahan pilihan. Upload desain sendiri.</p></div>
+            <div class="card"><span class="tag">Produk</span><h3>Hoodie Custom</h3><p>Bahan tebal, potongan streetwear.</p></div>
+            <div class="card"><span class="tag">Produk</span><h3>Jersey Custom</h3><p>Dry-fit ringan, desain olahraga.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="order" id="pesan">
+    <div class="wrap">
+        <div>
+            <h2>Pesanan Custom</h2>
+            <p class="lead">Isi form, upload desain, sistem itung total otomatis. Status produksi bisa dicek kapan aja setelah login.</p>
+        </div>
+        <form method="POST" action="#">
+            <div class="field"><label for="product_id">Produk</label>
+                <select id="product_id" name="product_id" required>
+                    <option value="">Pilih produk</option>
+                    <option value="1">Kaos Custom</option>
+                    <option value="2">Hoodie Custom</option>
+                    <option value="3">Jersey Custom</option>
+                </select>
+            </div>
+            <div class="field"><label for="material_id">Bahan</label>
+                <select id="material_id" name="material_id" required>
+                    <option value="">Pilih bahan</option>
+                    <option value="1">Cotton Combed 24s</option>
+                    <option value="2">Cotton Combed 20s Heavyweight</option>
+                    <option value="3">Cotton Fleece 330gsm</option>
+                    <option value="4">Dry-Fit Milano</option>
+                </select>
+            </div>
+            <div class="field"><label for="size">Ukuran</label>
+                <select id="size" name="size" required>
+                    <option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option>
+                </select>
+            </div>
+            <div class="field"><label for="quantity">Jumlah</label>
+                <input id="quantity" name="quantity" type="number" min="1" value="1" required>
+            </div>
+            <div class="field"><label for="custom_design_image">Upload Desain</label>
+                <input id="custom_design_image" name="custom_design_image" type="file" accept="image/*">
+            </div>
+            <div class="field"><label for="custom_notes">Catatan</label>
+                <textarea id="custom_notes" name="custom_notes" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn">Buat Pesanan</button>
+        </form>
+    </div>
+</section>
+
+<section class="login-cta" id="masuk">
+    <div class="wrap">
+        <h2>Masuk</h2>
+        <p>Login buat lihat pesanan, tracking produksi, dan kelola akun.</p>
+        <a href="#" class="btn">Login</a>
+    </div>
+</section>
+
+<footer>
+    <div class="wrap">© 2026 VortexWear. Custom apparel, dibuat sesuai desainmu.</div>
+</footer>
+
+</body>
+</html>
