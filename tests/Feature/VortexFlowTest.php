@@ -62,6 +62,27 @@ class VortexFlowTest extends TestCase
         return (int) \App\Models\Category::query()->value('id');
     }
 
+    public function test_order_menyimpan_warna_bahan(): void
+    {
+        $customer = User::where('email', 'user@cwear.com')->firstOrFail();
+        $product = Product::firstOrFail();
+        $material = Material::firstOrFail();
+
+        $this->actingAs($customer)->get('/orders/create')
+            ->assertOk()
+            ->assertSee('name="color"', false);
+
+        $this->actingAs($customer)->post('/orders', [
+            'product_id' => $product->id,
+            'material_id' => $material->id,
+            'size' => 'L',
+            'color' => '#2F5D3A',
+            'quantity' => 1,
+        ])->assertRedirect('/orders');
+
+        $this->assertDatabaseHas('orders', ['color' => '#2F5D3A']);
+    }
+
     public function test_customer_is_blocked_from_master_data(): void
     {
         $customer = User::where('email', 'user@cwear.com')->firstOrFail();

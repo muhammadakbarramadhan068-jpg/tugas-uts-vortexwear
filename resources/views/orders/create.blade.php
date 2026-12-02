@@ -34,6 +34,15 @@
             @error('material_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
 
+        <div class="mb-3">
+            <label for="color" class="form-label">Warna Bahan</label>
+            <div class="d-flex align-items-center gap-3">
+                <input id="color" name="color" type="color" class="form-control form-control-color @error('color') is-invalid @enderror" value="{{ old('color', '#FFFFFF') }}" title="Pilih warna bahan">
+                <span class="small text-muted">Warna bebas, sama seperti di 3D Mockup.</span>
+            </div>
+            @error('color')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+        </div>
+
         <div class="row g-3 mb-3">
             <div class="col-6">
                 <label for="size" class="form-label">Ukuran</label>
@@ -55,6 +64,10 @@
             <label for="custom_design_image" class="form-label">Upload Desain Custom (Opsional)</label>
             <input id="custom_design_image" name="custom_design_image" type="file" accept="image/*" class="form-control @error('custom_design_image') is-invalid @enderror">
             @error('custom_design_image')<div class="invalid-feedback">{{ $message }}</div>@enderror
+            <div class="form-text mb-2">
+                Mau lihat dulu hasilnya di baju 3D?
+                <a href="{{ url('/mockup/3d.html') }}" target="_blank" class="link-dark fw-semibold">Buka 3D Mockup</a>
+            </div>
         </div>
 
         <div class="mb-4">

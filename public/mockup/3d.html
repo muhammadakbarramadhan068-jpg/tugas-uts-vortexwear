@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Mockup — VortexWear</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --ink: #111111;
+            --paper: #FFFFFF;
+            --ash: #F4F4F4;
+            --smoke: #8A8A8A;
+            --line: #E5E5E5;
+        }
+        body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+        a { color: inherit; text-decoration: none; }
+        .btn { display: inline-block; padding: 0.7rem 1.6rem; border-radius: 999px; cursor: pointer; background: var(--ink); color: var(--paper); font-weight: 700; letter-spacing: 0.02em; border: 1px solid var(--ink); }
+        .btn:hover { background: var(--paper); color: var(--ink); }
+        .btn-ghost { background: transparent; color: var(--ink); }
+        .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+        .btn-sm { padding: 0.45rem 1rem; font-size: 0.8rem; }
+        .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+
+        /* ==== NAVBAR SENDIRI (halaman 3D) ==== */
+        header { position: sticky; top: 0; background: rgba(255,255,255,0.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); z-index: 20; }
+        .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.08em; text-transform: uppercase; }
+        .nav-links { display: flex; align-items: center; gap: 1.5rem; font-weight: 500; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--smoke); }
+        .nav-links a.active { color: var(--ink); font-weight: 700; border-bottom: 2px solid var(--ink); padding-bottom: 2px; }
+        .nav-links .nav-cta { background: var(--ink); color: var(--paper); padding: 0.45rem 1rem; border-radius: 999px; }
+        .nav-links .nav-cta:hover { background: var(--paper); color: var(--ink); border: 1px solid var(--ink); }
+
+        /* ==== LAYOUT 3D ==== */
+        .stage { flex: 1; display: grid; grid-template-columns: 1fr 360px; gap: 1px; background: var(--line); border-bottom: 1px solid var(--line); }
+        #viewer { background: var(--ash); min-height: 560px; position: relative; overflow: hidden; }
+        #viewer canvas { display: block; }
+        .hint { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 0.78rem; color: var(--smoke); pointer-events: none; letter-spacing: 0.02em; }
+        aside { background: var(--paper); padding: 1.8rem 1.6rem; }
+        aside h1 { font-size: 1.5rem; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 0.4rem; }
+        aside p.sub { color: var(--smoke); font-size: 0.9rem; margin-bottom: 1.6rem; }
+        .field { margin-bottom: 1.4rem; }
+        .field label { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--smoke); font-weight: 600; margin-bottom: 0.55rem; }
+        .swatches { display: flex; gap: 0.6rem; }
+        .swatch { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); cursor: pointer; transition: transform 0.15s; }
+        .swatch:hover { transform: scale(1.08); }
+        .swatch.active { outline: 2px solid var(--ink); outline-offset: 2px; }
+        .color-row { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.7rem; }
+        .color-row input[type="color"] { width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: none; cursor: pointer; }
+        .color-row input[type="color"]::-webkit-color-swatch-wrapper { padding: 3px; }
+        .color-row input[type="color"]::-webkit-color-swatch { border: none; border-radius: 5px; }
+        .color-row code { font-size: 0.8rem; letter-spacing: 0.06em; color: var(--smoke); }
+        .pick-label { font-size: 0.7rem; color: var(--smoke); }
+        .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+        .tab { padding: 0.6rem 0.4rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); cursor: pointer; font: inherit; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--smoke); }
+        .tab:hover { border-color: var(--smoke); }
+        .tab.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+        .upload { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+        .upload input { font-size: 0.8rem; color: var(--smoke); max-width: 100%; }
+        .upload input::file-selector-button { padding: 0.4rem 0.8rem; margin-right: 0.6rem; border: 1px solid var(--ink); border-radius: 6px; background: var(--paper); color: var(--ink); font-weight: 600; cursor: pointer; }
+        .meta { border-top: 1px solid var(--line); margin-top: 1.4rem; padding-top: 1.2rem; font-size: 0.85rem; color: var(--smoke); display: flex; flex-direction: column; gap: 0.45rem; }
+        .meta strong { color: var(--ink); font-weight: 600; }
+        footer { border-top: 1px solid var(--line); padding: 1.6rem 0; color: var(--smoke); font-size: 0.85rem; }
+        @media (max-width: 820px) {
+            .stage { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="wrap nav">
+        <a class="brand" href="/">VortexWear</a>
+        <nav class="nav-links">
+            <a href="/">Katalog</a>
+            <a href="/mockup/3d.html" class="active">3D Mockup</a>
+            <a href="/#pesan">Pesan</a>
+            <a href="/login" class="nav-cta">Masuk</a>
+        </nav>
+    </div>
+</header>
+
+<div class="stage">
+    <div id="viewer">
+        <div class="hint">Drag untuk putar &middot; Scroll untuk zoom</div>
+    </div>
+    <aside>
+        <h1>3D Mockup</h1>
+        <p class="sub">Pilih base, upload desain, lihat preview sebelum pesan.</p>
+
+        <div class="field">
+            <label>Base Pakaian</label>
+            <div class="tabs">
+                <button class="tab active" data-base="kaos">Kaos</button>
+                <button class="tab" data-base="hoodie">Hoodie</button>
+                <button class="tab" data-base="jersey">Jersey</button>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Warna Bahan</label>
+            <div class="swatches">
+                <button class="swatch active" data-color="#FFFFFF" style="background:#FFFFFF" aria-label="Putih"></button>
+                <button class="swatch" data-color="#F4F4F4" style="background:#F4F4F4" aria-label="Abu terang"></button>
+                <button class="swatch" data-color="#8A8A8A" style="background:#8A8A8A" aria-label="Abu"></button>
+                <button class="swatch" data-color="#111111" style="background:#111111" aria-label="Hitam"></button>
+            </div>
+            <div class="color-row">
+                <input type="color" id="customColor" value="#FFFFFF" aria-label="Pilih warna bebas">
+                <code id="colorHex">#FFFFFF</code>
+                <span class="pick-label">klik kotak = warna bebas</span>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Preview Desain</label>
+            <div class="upload">
+                <input type="file" id="designInput" accept="image/*">
+                <button class="btn btn-ghost btn-sm" id="clearDesign" style="display:none">Hapus desain</button>
+            </div>
+        </div>
+
+        <div class="field">
+            <label>Kontrol</label>
+            <button class="btn btn-ghost btn-sm" id="spinBtn">Auto-putar: ON</button>
+        </div>
+
+        <div class="meta">
+            <span><strong>Base</strong> &middot; <span id="baseName">Kaos / T-Shirt</span></span>
+            <span><strong>Bahan</strong> &middot; Combed / Fleece / Dry-Fit</span>
+        </div>
+
+        <div class="field" style="margin-top:1.4rem">
+            <a href="/" class="btn">Pesan Sekarang</a>
+        </div>
+    </aside>
+</div>
+
+<footer>
+    <div class="wrap">&copy; 2026 VortexWear. Custom apparel, dibuat sesuai desainmu.</div>
+</footer>
+
+<script type="importmap">
+{
+    "imports": {
+        "three": "/mockup/vendor/three.module.js",
+        "three/addons/": "/mockup/vendor/"
+    }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const host = document.getElementById('viewer');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xF4F4F4);
+
+const camera = new THREE.PerspectiveCamera(40, host.clientWidth / host.clientHeight, 0.1, 100);
+camera.position.set(0, 0.3, 15);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(host.clientWidth, host.clientHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+host.appendChild(renderer.domElement);
+
+// Lighting
+scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+const key = new THREE.DirectionalLight(0xffffff, 1.1);
+key.position.set(4, 6, 8);
+key.castShadow = true;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, 0.4);
+fill.position.set(-6, 2, -4);
+scene.add(fill);
+
+// Ground shadow catcher
+const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(20, 20),
+    new THREE.ShadowMaterial({ opacity: 0.12 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// Shared materials (reused across base swaps)
+const fabric = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.85, metalness: 0.02 });
+const designMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, side: THREE.FrontSide });
+
+const garmentGroup = new THREE.Group();
+scene.add(garmentGroup);
+
+// Base presets
+const BASES = {
+    kaos:   { w: 2.2,  h: 2.6,  sleeve: 1.15, depth: 0.55, vneck: false, hood: false, label: 'Kaos / T-Shirt' },
+    hoodie: { w: 2.3,  h: 3.0,  sleeve: 1.20, depth: 0.60, vneck: false, hood: true, longSleeve: true, label: 'Hoodie / Sweatshirt' },
+    jersey: { w: 2.15, h: 2.75, sleeve: 0.80, depth: 0.35, vneck: true, vDepth: 1.6, hood: false, taper: 0.84, label: 'Jersey / Sportswear' }
+};
+
+function buildShape(p) {
+    const s = new THREE.Shape();
+    const w = p.w, h = p.h, sl = p.sleeve, hemX = w * (p.taper || 1);
+    s.moveTo(-0.75, h);                 // left neck
+    s.lineTo(-w, h - 0.2);              // left shoulder
+    if (p.longSleeve) {
+        s.lineTo(-w - sl, h - 0.9);
+        s.lineTo(-w - sl * 0.8, h - 4.0);   // cuff outer
+        s.lineTo(-w - sl * 0.45, h - 4.0);  // cuff inner
+        s.lineTo(-w + 0.15, h - 1.9);       // armpit
+    } else {
+        s.lineTo(-w - sl, h - 0.75);        // sleeve top
+        s.lineTo(-w - sl + 0.15, h - 1.9);  // sleeve bottom
+        s.lineTo(-w + 0.15, h - 1.75);      // armpit
+    }
+    s.lineTo(-hemX + 0.1, -h);          // left hem
+    s.lineTo(hemX - 0.1, -h);           // right hem
+    if (p.longSleeve) {
+        s.lineTo(w - 0.15, h - 1.9);
+        s.lineTo(w + sl * 0.45, h - 4.0);
+        s.lineTo(w + sl * 0.8, h - 4.0);
+        s.lineTo(w + sl, h - 0.9);
+    } else {
+        s.lineTo(w - 0.15, h - 1.75);
+        s.lineTo(w + sl - 0.15, h - 1.9);
+        s.lineTo(w + sl, h - 0.75);
+    }
+    s.lineTo(w, h - 0.2);               // right shoulder
+    s.lineTo(0.75, h);                  // right neck
+    if (p.vneck) {
+        s.lineTo(0.35, h);
+        s.lineTo(0, h - (p.vDepth || 1.0)); // V-neck point
+        s.lineTo(-0.35, h);
+        s.lineTo(-0.75, h);
+    } else {
+        s.quadraticCurveTo(0, h - 0.9, -0.75, h); // round neckline
+    }
+    return s;
+}
+
+function clearGroup() {
+    for (let i = garmentGroup.children.length - 1; i >= 0; i--) {
+        const c = garmentGroup.children[i];
+        garmentGroup.remove(c);
+        if (c.geometry) c.geometry.dispose();
+        // fabric + designMat are shared; only dispose other materials
+        if (c.material && c.material !== fabric && c.material !== designMat) c.material.dispose();
+    }
+}
+
+let designPlane = null;
+let currentBase = 'kaos';
+
+function buildGarment(type) {
+    currentBase = type;
+    const p = BASES[type];
+    clearGroup();
+
+    const geo = new THREE.ExtrudeGeometry(buildShape(p), {
+        depth: p.depth,
+        bevelEnabled: true,
+        bevelThickness: 0.08,
+        bevelSize: 0.08,
+        bevelSegments: 3,
+        curveSegments: 24
+    });
+    geo.center();
+    const body = new THREE.Mesh(geo, fabric);
+    body.castShadow = true;
+    body.receiveShadow = true;
+    garmentGroup.add(body);
+
+    // Hoodie: hood shell behind neck + drawstrings + kangaroo pocket
+    if (p.hood) {
+        const hoodGeo = new THREE.SphereGeometry(1.0, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.58);
+        const hood = new THREE.Mesh(hoodGeo, fabric);
+        hood.position.set(0, p.h - 0.35, -0.55);
+        hood.scale.set(1.45, 0.9, 1.0);
+        hood.rotation.x = -0.25;
+        hood.castShadow = true;
+        garmentGroup.add(hood);
+
+        // Hood rim around the neck opening (reads as hood collar from front)
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.16, 14, 42), fabric);
+        rim.position.set(0, p.h - 0.12, -0.02);
+        rim.rotation.x = Math.PI / 2;
+        rim.scale.z = 0.62;
+        rim.castShadow = true;
+        garmentGroup.add(rim);
+
+        const cordMat = new THREE.MeshStandardMaterial({ color: 0x8A8A8A, roughness: 0.9 });
+        [-0.22, 0.22].forEach(dx => {
+            const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.0, 8), cordMat);
+            cord.position.set(dx, p.h - 1.0, p.depth / 2 + 0.05);
+            cord.castShadow = true;
+            garmentGroup.add(cord);
+        });
+
+        const pocket = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.6, 0.09), fabric);
+        pocket.position.set(0, -1.15, p.depth / 2 + 0.02);
+        pocket.castShadow = true;
+        garmentGroup.add(pocket);
+    }
+
+    // Design preview plane on chest (front face, offset past bevel)
+    designPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 2.0), designMat);
+    designPlane.position.set(0, 0.3, p.depth / 2 + 0.16);
+    garmentGroup.add(designPlane);
+
+    // Slight 3/4 view + sit the shadow under the hem
+    garmentGroup.rotation.y = 0.4;
+    ground.position.y = -p.h - 0.6;
+
+    document.getElementById('baseName').textContent = p.label;
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.base === type));
+}
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 6;
+controls.maxDistance = 22;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.6;
+controls.target.set(0, 0, 0);
+window.__vd = { camera, controls, garmentGroup, designMat, scene }; // debug hook
+
+// Base tabs
+document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => buildGarment(tab.dataset.base));
+});
+
+// Color: preset swatches + free color picker
+const colorInput = document.getElementById('customColor');
+const colorHex = document.getElementById('colorHex');
+
+function applyColor(hex) {
+    fabric.color.set(hex);
+    colorInput.value = hex;
+    colorHex.textContent = hex.toUpperCase();
+    document.querySelectorAll('.swatch').forEach(b =>
+        b.classList.toggle('active', b.dataset.color.toLowerCase() === hex.toLowerCase()));
+}
+
+document.querySelectorAll('.swatch').forEach(btn => {
+    btn.addEventListener('click', () => applyColor(btn.dataset.color));
+});
+colorInput.addEventListener('input', () => applyColor(colorInput.value));
+
+// Design upload -> texture on chest plane
+const fileInput = document.getElementById('designInput');
+const clearBtn = document.getElementById('clearDesign');
+
+fileInput.addEventListener('change', () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+        const max = 1024;
+        const s = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * s);
+        c.height = Math.round(img.height * s);
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        // ponytail: strip only near-white pixels; upgrade to chroma-key/rembg if logos have white fills
+        const data = ctx.getImageData(0, 0, c.width, c.height);
+        for (let i = 0; i < data.data.length; i += 4) {
+            if (data.data[i] > 238 && data.data[i + 1] > 238 && data.data[i + 2] > 238) data.data[i + 3] = 0;
+        }
+        ctx.putImageData(data, 0, 0);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        if (designMat.map) designMat.map.dispose();
+        designMat.map = tex;
+        designMat.opacity = 1;
+        designMat.needsUpdate = true;
+        clearBtn.style.display = 'inline-block';
+        URL.revokeObjectURL(url);
+    };
+    img.src = url;
+});
+
+clearBtn.addEventListener('click', () => {
+    if (designMat.map) { designMat.map.dispose(); designMat.map = null; }
+    designMat.opacity = 0;
+    designMat.needsUpdate = true;
+    fileInput.value = '';
+    clearBtn.style.display = 'none';
+});
+
+// Auto-rotate toggle
+const spinBtn = document.getElementById('spinBtn');
+spinBtn.addEventListener('click', () => {
+    controls.autoRotate = !controls.autoRotate;
+    spinBtn.textContent = 'Auto-putar: ' + (controls.autoRotate ? 'ON' : 'OFF');
+});
+
+function resize() {
+    const wpx = host.clientWidth, hpx = host.clientHeight;
+    renderer.setSize(wpx, hpx);
+    camera.aspect = wpx / hpx;
+    camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+// Optional deep-link: /mockup/3d.html?base=hoodie
+const initial = new URLSearchParams(location.search).get('base');
+buildGarment(BASES[initial] ? initial : 'kaos');
+
+function animate() {
+    requestAnimationFrame(animate);
+    controls.update();
+    renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>

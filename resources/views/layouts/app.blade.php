@@ -50,6 +50,7 @@
         <div class="collapse navbar-collapse" id="navMain">
             <ul class="navbar-nav me-auto">
                 <li class="nav-item"><a class="nav-link" href="{{ url('/') }}">Katalog</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url('/mockup/3d.html') }}" target="_blank">3D Mockup</a></li>
                 @auth
                     @if (Auth::user()->role === 'admin')
                         <li class="nav-item"><a class="nav-link" href="{{ route('categories.index') }}">Kategori</a></li>

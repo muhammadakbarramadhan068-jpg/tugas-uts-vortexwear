@@ -14,6 +14,7 @@ class Order extends Model
         'product_id',
         'material_id',
         'size',
+        'color',
         'quantity',
         'custom_design_image',
         'custom_notes',

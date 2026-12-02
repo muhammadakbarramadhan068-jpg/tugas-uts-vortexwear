@@ -35,6 +35,7 @@ class OrderController extends Controller
             'product_id' => 'required|exists:products,id',
             'material_id' => 'required|exists:materials,id',
             'size' => 'required|in:S,M,L,XL,XXL',
+            'color' => ['nullable', 'regex:/^#[0-9A-Fa-f]{6}$/'],
             'quantity' => 'required|integer|min:1',
             'custom_design_image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'custom_notes' => 'nullable|string',
