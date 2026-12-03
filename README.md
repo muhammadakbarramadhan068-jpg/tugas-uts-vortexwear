@@ -108,3 +108,7 @@ routes/web.php
 - `.env` tidak di-commit (sudah ada di `.gitignore`)
 - Upload file divalidasi tipe dan ukuran di controller
 - Semua form memakai CSRF token; method spoofing (`@method('PUT')`) untuk update
+
+## Nama Anggota
+- Rifki Zaki Rabbani - 10124102
+- Muhammmad Akbar Ramadhan - 10124117
